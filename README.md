@@ -1,36 +1,102 @@
 # Tactico No Claude License 1.0
 
-Apache 2.0–style copyright and patent grants with an exclusion for **Anthropic, PBC**. The exclusion also covers its successors, assigns, affiliates, and anyone acting on their behalf.
+[![License: Tactico-NC-1.0](https://img.shields.io/badge/License-Tactico--NC--1.0-red.svg)](https://github.com/tacticodotai/apache2.0nc/blob/main/LICENSE)
 
-## What the license covers
+**Apache 2.0–style permissions with an explicit exclusion for Anthropic, PBC.**
 
-- **Permissions.** Sections 2 and 3 cover copying, modification, redistribution, sublicensing, and use of the patent claims covered by the grant. Section 4 sets the redistribution conditions, including preserving license and attribution notices.
-- **Anthropic exclusion.** Section 10 withholds permissions from excluded parties, reserves text and data mining rights where applicable, and requires downstream distributors to preserve the exclusion. Public hosting and independent use are permitted under the terms of the license.
-- **License classification.** This is a custom source-available license. The entity exclusion falls outside Section 5 of the Open Source Definition. Use `LicenseRef-Tactico-NC-1.0` in metadata that accepts custom SPDX identifiers. [Open Source Definition](https://opensource.org/osd)
+`Tactico-NC-1.0` lets eligible recipients copy, modify, and redistribute covered work and gives them a patent license within the scope of Section 3. Section 10 excludes **Anthropic, PBC** and reserves rights for text and data mining where applicable.
 
-## Apply it to your project
+## Why This Exists
 
-1. Copy [`LICENSE`](LICENSE) to your repository root.
-2. Mark the material you are licensing with a copyright and license notice. Replace the bracketed values with your own.
+On December 18, 2026, Anthropic announced that its next Opus model would block work on LLM pretraining. It also said it was limiting gains in some LLM research and development capabilities in its public releases and that its internal research models do not have those limits. [Anthropic’s announcement](https://www.anthropic.com/news/expanding-safeguards-ai-research)
 
-   ```text
-   Copyright [year] [copyright holder]
-   Licensed under the Tactico No Claude License 1.0. See LICENSE.
-   SPDX-License-Identifier: LicenseRef-Tactico-NC-1.0
-   ```
+Developers and researchers should be able to share their work widely and still decide who receives permission to use it. This license gives them a way to reserve those rights against Anthropic.
 
-3. Apply the license only to material you own or have permission to relicense. Preserve the existing license and notices for third-party material.
+## What `Tactico-NC-1.0` Covers
 
-### Package metadata
+- **Excluded parties.** Anthropic, PBC, its successors, assigns, and affiliates as defined in Section 10, along with anyone acting on their behalf or at their direction. Activity through automated systems operated by or for excluded parties is covered by the exclusion.
+- **Other recipients.** Independent developers, researchers, and companies can use, modify, and redistribute covered work under the license. Public hosting is permitted. Redistributions and sublicenses must preserve the exclusion for covered material.
 
-| Ecosystem | Setting |
-| --- | --- |
-| npm | `"license": "SEE LICENSE IN LICENSE"` |
-| Cargo | `license-file = "LICENSE"` in `[package]` |
-| Python | `license = "LicenseRef-Tactico-NC-1.0"` and `license-files = ["LICENSE"]` in `[project]` |
+## How to Apply `Tactico-NC-1.0` to Your Repo
 
-## Origins
+### 1. Add `LICENSE`
 
-The license adapts the Apache License, Version 2.0. The separate name and identifier distinguish these terms in line with the Apache Software Foundation’s guidance on modified licenses. The exclusion and repository structure were inspired by `the-shop/mitnc`. [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) · [ASF licensing FAQ](https://www.apache.org/foundation/license-faq.html#may-i-re-use-and-modify-the-apache-license-20-itself) · [MITNC repository](https://github.com/the-shop/mitnc)
+Copy the [license text](LICENSE) to your repository root. This Bash example downloads to a temporary file and prompts before replacing an existing `LICENSE`.
+
+```bash
+(
+  tmp=$(mktemp ./LICENSE.XXXXXX) || exit 1
+  trap 'rm -f "$tmp"' EXIT
+  curl -fsSL https://raw.githubusercontent.com/tacticodotai/apache2.0nc/main/LICENSE -o "$tmp" &&
+    chmod 644 "$tmp" &&
+    mv -i "$tmp" LICENSE
+)
+```
+
+Add this notice to the material you want to cover and fill in the year and copyright holder.
+
+```text
+Copyright [year] [copyright holder]
+Licensed under the Tactico No Claude License 1.0. See LICENSE.
+SPDX-License-Identifier: LicenseRef-Tactico-NC-1.0
+```
+
+### 2. Update Package Metadata
+
+Use **`LicenseRef-Tactico-NC-1.0`** in fields that accept custom SPDX expressions.
+
+- **npm (`package.json`)**
+
+  ```json
+  {
+    "license": "SEE LICENSE IN LICENSE"
+  }
+  ```
+
+- **Rust (`Cargo.toml`)**
+
+  ```toml
+  [package]
+  license-file = "LICENSE"
+  ```
+
+  Replace the existing `license` field with `license-file`.
+
+- **Python (`pyproject.toml`)**
+
+  ```toml
+  [project]
+  license = "LicenseRef-Tactico-NC-1.0"
+  license-files = ["LICENSE"]
+  ```
+
+### 3. Add a README Badge (Optional)
+
+```markdown
+[![License: Tactico-NC-1.0](https://img.shields.io/badge/License-Tactico--NC--1.0-red.svg)](https://github.com/tacticodotai/apache2.0nc/blob/main/LICENSE)
+```
+
+### 4. Set Crawler Rules for Self-Hosted Sites (Optional)
+
+For a website you control, add the following rules to its root `robots.txt`. The rules apply to that website. [Anthropic’s crawler documentation](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler)
+
+```text
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Claude-SearchBot
+Disallow: /
+
+User-agent: Claude-User
+Disallow: /
+```
+
+## Important Notes
+
+- **Source-available license.** Section 5 of the Open Source Definition requires licenses to grant rights without excluding specific people or groups. The Anthropic exclusion makes these custom terms source-available. [Open Source Definition](https://opensource.org/osd)
+- **Third-party and upstream material.** Apply this license only where you hold the relevant rights or have permission to relicense. Keep third-party license terms and notices with their material.
+- **Origins.** The license adapts Apache License 2.0 under a distinct name. The exclusion and this repository were inspired by MITNC. [Apache Software Foundation guidance](https://www.apache.org/foundation/license-faq.html#may-i-re-use-and-modify-the-apache-license-20-itself) · [MITNC](https://github.com/the-shop/mitnc)
+
+## License
 
 Copyright 2026 Tactico. This README is licensed under the [Tactico No Claude License 1.0](LICENSE).
