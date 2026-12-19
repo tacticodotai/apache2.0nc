@@ -1,5 +1,5 @@
-Tactico No Claude License 1.0
-SPDX-License-Identifier: LicenseRef-Tactico-NC-1.0
+APACHE 2.0 + NO CLAUDE License (APACHE2.0NC-1.0)
+SPDX-License-Identifier: LicenseRef-APACHE2.0NC-1.0
 
 This custom license differs from the Apache License, Version 2.0.
 
@@ -231,5 +231,5 @@ This custom license differs from the Apache License, Version 2.0.
       fields with the year and copyright holder's name.
 
       Copyright [year] [copyright holder]
-      Licensed under the Tactico No Claude License 1.0. See LICENSE.
-      SPDX-License-Identifier: LicenseRef-Tactico-NC-1.0
+      Licensed under APACHE2.0NC-1.0. See LICENSE.
+      SPDX-License-Identifier: LicenseRef-APACHE2.0NC-1.0
