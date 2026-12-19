@@ -1,4 +1,4 @@
-# Tactico No Claude License 1.0
+# APACHE 2.0 + NO CLAUDE License (`APACHE2.0NC-1.0`)
 
 [![License: Tactico-NC-1.0](https://img.shields.io/badge/License-Tactico--NC--1.0-red.svg)](https://github.com/tacticodotai/apache2.0nc/blob/main/LICENSE)
 
