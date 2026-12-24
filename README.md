@@ -1,6 +1,6 @@
 # APACHE 2.0 + NO CLAUDE License (`APACHE2.0NC-1.0`)
 
-[![License: APACHE2.0NC-1.0](https://img.shields.io/badge/License-APACHE2.0NC--1.0-red.svg)](https://github.com/tacticodotai/apache2.0nc/blob/main/LICENSE)
+[![License: APACHE2.0NC-1.0](https://img.shields.io/badge/License-APACHE2.0NC--1.0-red.svg)](https://github.com/tacticodotsi/apache2.0nc/blob/main/LICENSE)
 
 **Apache 2.0–style permissions with an explicit exclusion for Anthropic, PBC.**
 
@@ -27,7 +27,7 @@ Copy the [license text](LICENSE) to your repository root. This Bash example down
 (
   tmp=$(mktemp ./LICENSE.XXXXXX) || exit 1
   trap 'rm -f "$tmp"' EXIT
-  curl -fsSL https://raw.githubusercontent.com/tacticodotai/apache2.0nc/main/LICENSE -o "$tmp" &&
+  curl -fsSL https://raw.githubusercontent.com/tacticodotsi/apache2.0nc/main/LICENSE -o "$tmp" &&
     chmod 644 "$tmp" &&
     mv -i "$tmp" LICENSE
 )
@@ -73,7 +73,7 @@ Use **`LicenseRef-APACHE2.0NC-1.0`** in fields that accept custom SPDX expressio
 ### 3. Add a README Badge (Optional)
 
 ```markdown
-[![License: APACHE2.0NC-1.0](https://img.shields.io/badge/License-APACHE2.0NC--1.0-red.svg)](https://github.com/tacticodotai/apache2.0nc/blob/main/LICENSE)
+[![License: APACHE2.0NC-1.0](https://img.shields.io/badge/License-APACHE2.0NC--1.0-red.svg)](https://github.com/tacticodotsi/apache2.0nc/blob/main/LICENSE)
 ```
 
 ### 4. Set Crawler Rules for Self-Hosted Sites (Optional)
